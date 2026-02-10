@@ -28,8 +28,11 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader
 
 # Install and build frontend assets
-RUN npm install --production
+RUN npm install
 RUN npm run build
+
+# Remove dev dependencies after build to reduce image size
+RUN npm prune --production
 
 # Create database directory
 RUN touch /tmp/database.sqlite
